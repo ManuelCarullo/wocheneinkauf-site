@@ -252,6 +252,7 @@ Sources: `Features/ShoppingList/Views/SQLiteShoppingRunView.swift`, `Features/Sh
 - Restores can partially succeed when old recipe/item references no longer exist.
 - Users can delete non-active history entries.
 - History contributes usage metrics for recipes and items.
+- Users can export the history of all libraries as a JSON file from Settings (see Settings).
 
 Sources: `Features/ShoppingList/Views/SQLiteShoppingListHistoryView.swift`, `Features/ShoppingList/Services/SQLiteShoppingListHistoryService.swift`, `Features/ShoppingList/Model/ShoppingListHistorySnapshot.swift`, `Domain/ValueTypes/ExportMetricsSummary.swift`.
 
@@ -266,11 +267,12 @@ Sources: `Features/ShoppingList/Views/SQLiteShoppingListHistoryView.swift`, `Fea
 - Premium can be purchased, restored, or unlocked by redeeming an Apple offer code from the paywall.
 - Users can delete owned libraries when deletion is allowed.
 - Users can edit their profile display name.
+- Settings > Data > Export History shares a JSON file with every finished history entry from all libraries, including shared ones, with recipes, ingredients (amount, unit, note, skipped), basics, item categories, and counts of deleted recipes or basics. Names are resolved against the current catalog. The file is built on device and only leaves it through the share sheet. Format: `GroceryListBuilder/docs/history-export.md`.
 - Settings includes a top-right Help button with tab-by-tab guidance, a typical planning workflow, detailed plan adjustment instructions, iCloud sharing guidance, and support/privacy links.
 - Help links to the website user guide for full workflow instructions.
 - Debug builds include a diagnostics entry.
 
-Sources: `Features/Settings/Views/SQLiteSettingsView.swift`, `Features/Settings/Views/SQLiteSettingsRows.swift`, `Features/Settings/Views/SQLiteSettingsLibraryPresentation.swift`, `Features/Settings/Views/PremiumLibrarySharingPaywallView.swift`, `Features/Settings/Views/SQLiteHelpView.swift`, `Features/Settings/Views/SQLiteDiagnosticsView.swift`.
+Sources: `Features/Settings/Views/SQLiteSettingsView.swift`, `Features/Settings/Views/SQLiteSettingsRows.swift`, `Features/Settings/Views/SQLiteSettingsLibraryPresentation.swift`, `Features/Settings/Views/PremiumLibrarySharingPaywallView.swift`, `Features/Settings/Views/SQLiteHelpView.swift`, `Features/Settings/Views/SQLiteDiagnosticsView.swift`, `Features/HistoryExport/`.
 
 ### Localization
 
@@ -299,6 +301,7 @@ Sources: `App/UI/Toast.swift`, `App/ProfileOnboardingView.swift`, `Features/Shop
 - Shared libraries are only shared through Apple iCloud sharing.
 - The profile display name can be visible to people sharing a library because it is used for change attribution and history attribution.
 - The codebase search found no analytics, ads, or third-party tracking SDK references in the app source.
+- History export writes a JSON file on device, including display names of whoever started each shopping run; it leaves the device only when the user shares it.
 - Privacy-sensitive data flows found in the app are local app storage, iCloud/CloudKit sync and sharing, the display-name default from device name, and shared shopping audit metadata.
 
 Sources: `Domain/SQLite/SQLiteTables.swift`, `App/GroceryListBuilderApp.swift`, `App/ProfileIdentitySettings.swift`, `App/ActorDisplayNameDefaults.swift`, `Domain/ValueTypes/ShoppingSelectionMetadataFormatter.swift`, `wocheneinkauf-site/privacy/index.html`, `wocheneinkauf-site/datenschutz/index.html`.
