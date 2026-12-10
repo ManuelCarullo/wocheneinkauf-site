@@ -248,13 +248,21 @@ h1 {
   min-width: 0;
 }
 
+/* App captures sit in a simple iPhone frame: a dark bezel around the screen, with the
+   screen's own rounded corners inside it, so they read as phone screenshots on any background. */
 .phone-screenshot,
 .app-screenshot {
+  --bezel: 11px;
+  --screen-radius: 42px;
   display: block;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  padding: var(--bezel);
+  border-radius: calc(var(--screen-radius) + var(--bezel));
+  background: #16181b;
+  box-shadow:
+    0 0 0 1.5px #3a3d42,
+    0 0 0 3px #0c0d0f,
+    0 28px 60px rgba(16, 37, 34, 0.24),
+    0 8px 18px rgba(16, 37, 34, 0.12);
 }
 
 .phone-screenshot img,
@@ -262,19 +270,19 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
+  border-radius: var(--screen-radius);
 }
 
-/* The hero phone capture keeps the device's rounded screen corners. */
 .phone-screenshot {
-  width: min(100%, 330px);
-  border-radius: 48px;
+  width: min(100%, 340px);
 }
 
-/* Portrait app captures in the workflow and household sections. */
+/* Smaller frames in the workflow and household sections. */
 .app-screenshot {
+  --bezel: 8px;
+  --screen-radius: 32px;
   width: min(100%, 260px);
-  margin: 0 auto 22px;
-  border-radius: 36px;
+  margin: 0 auto 26px;
 }
 
 .section {
@@ -644,6 +652,6 @@ h1 {
   }
 
   .phone-screenshot {
-    border-radius: 42px;
+    --screen-radius: 38px;
   }
 }
