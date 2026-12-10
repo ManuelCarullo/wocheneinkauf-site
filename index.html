@@ -44,17 +44,17 @@
             </div>
           </div>
 
-          <div class="hero-media" aria-label="Wocheneinkauf app screenshot placeholder">
-            <div
-              class="phone-placeholder screenshot-slot"
-              data-light-src="./assets/plan-screen-light.png"
-              data-dark-src="./assets/plan-screen-dark.png"
-            >
-              <span class="placeholder-label">Add screenshot</span>
-              <strong>Plan tab</strong>
-              <span>Light: assets/plan-screen-light.png</span>
-              <span>Dark: assets/plan-screen-dark.png</span>
-            </div>
+          <div class="hero-media">
+            <picture class="phone-screenshot">
+              <source media="(prefers-color-scheme: dark)" srcset="./assets/plan-screen-dark.webp" />
+              <img
+                src="./assets/plan-screen-light.webp"
+                alt="Plan tab with the current draft of four recipes and four basic items, and recipe toggles"
+                width="600"
+                height="1304"
+                fetchpriority="high"
+              />
+            </picture>
           </div>
         </div>
       </section>
@@ -98,16 +98,15 @@
 
         <div class="workflow-grid">
           <article class="workflow-step">
-            <div
-              class="image-placeholder landscape screenshot-slot"
-              data-light-src="./assets/recipes-catalog-light.png"
-              data-dark-src="./assets/recipes-catalog-dark.png"
-            >
-              <span class="placeholder-label">Add screenshot</span>
-              <strong>Recipes and catalog</strong>
-              <span>Light: assets/recipes-catalog-light.png</span>
-              <span>Dark: assets/recipes-catalog-dark.png</span>
-            </div>
+            <picture class="app-screenshot">
+              <source media="(prefers-color-scheme: dark)" srcset="./assets/recipes-catalog-dark.webp" />
+              <img
+                src="./assets/recipes-catalog-light.webp"
+                alt="Breakfast Bowls recipe expanded to show its ingredients with amounts and toggles"
+                width="600"
+                height="1304" loading="lazy"
+              />
+            </picture>
             <h3>Save recipes and staples</h3>
             <p>
               Create recipes from catalog items, store amounts, set default quantities, and keep
@@ -116,16 +115,15 @@
           </article>
 
           <article class="workflow-step">
-            <div
-              class="image-placeholder landscape screenshot-slot"
-              data-light-src="./assets/shopping-plan-light.png"
-              data-dark-src="./assets/shopping-plan-dark.png"
-            >
-              <span class="placeholder-label">Add screenshot</span>
-              <strong>Plan screen</strong>
-              <span>Light: assets/shopping-plan-light.png</span>
-              <span>Dark: assets/shopping-plan-dark.png</span>
-            </div>
+            <picture class="app-screenshot">
+              <source media="(prefers-color-scheme: dark)" srcset="./assets/shopping-plan-dark.webp" />
+              <img
+                src="./assets/shopping-plan-light.webp"
+                alt="History of past shopping runs with date, status and who finished them"
+                width="600"
+                height="1304" loading="lazy"
+              />
+            </picture>
             <h3>Choose what belongs this time</h3>
             <p>
               Select recipes, skip ingredients you already have, add basics, and adjust one-off
@@ -134,16 +132,15 @@
           </article>
 
           <article class="workflow-step">
-            <div
-              class="image-placeholder landscape screenshot-slot"
-              data-light-src="./assets/shopping-run-light.png"
-              data-dark-src="./assets/shopping-run-dark.png"
-            >
-              <span class="placeholder-label">Add screenshot</span>
-              <strong>Shopping run</strong>
-              <span>Light: assets/shopping-run-light.png</span>
-              <span>Dark: assets/shopping-run-dark.png</span>
-            </div>
+            <picture class="app-screenshot">
+              <source media="(prefers-color-scheme: dark)" srcset="./assets/shopping-run-dark.webp" />
+              <img
+                src="./assets/shopping-run-light.webp"
+                alt="Shop tab grouped by category, with items to check off and a Finish Shopping button"
+                width="600"
+                height="1304" loading="lazy"
+              />
+            </picture>
             <h3>Shop from the final run</h3>
             <p>
               Duplicate ingredients merge automatically by name and compatible units. Check items
@@ -168,16 +165,15 @@
             <li>English and German localization</li>
           </ul>
         </div>
-        <div
-          class="image-placeholder portrait screenshot-slot"
-          data-light-src="./assets/shared-library-light.png"
-          data-dark-src="./assets/shared-library-dark.png"
-        >
-          <span class="placeholder-label">Add screenshot</span>
-          <strong>Library sharing</strong>
-          <span>Light: assets/shared-library-light.png</span>
-          <span>Dark: assets/shared-library-dark.png</span>
-        </div>
+        <picture class="app-screenshot">
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/shared-library-dark.webp" />
+          <img
+            src="./assets/shared-library-light.webp"
+            alt="Activity log showing which household member selected, edited or skipped each item"
+            width="600"
+            height="1304" loading="lazy"
+          />
+        </picture>
       </section>
 
       <section class="section closing-section">
