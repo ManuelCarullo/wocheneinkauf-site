@@ -227,15 +227,18 @@ Source: `Domain/Logic/ShoppingListBuilder.swift`.
 - Run entries include category, title, optional amount description, and sort order.
 - Run entries can show notes carried over from plan basics or recipe ingredients.
 - Run entries store normalized item identity and amount base data so appended plan items can merge predictably with open rows.
-- Users can check off items.
+- Users can check off items. A checked item stays in its place for 1.5 seconds before it moves to Completed; tapping it again in that time unchecks it (and returns it to Next Store if it was ticked there).
 - Users can uncheck completed items.
-- Users can remove lines from the active run.
+- Users can remove lines from the active run. The confirmation toast offers Undo, which restores the line with its amount, note, category, and position.
 - Users can swipe an open line to Next Store, which moves it into a synced section below the category groups, grouped by category; swiping it back returns it to its category, and Move All Back (section header or the … menu) returns every deferred line at once. Checking off a deferred line clears the deferral, and starting a new run from a stale run returns carried-over deferred lines to their categories.
 - Completed items are grouped in a disclosure section.
 - Remaining items are grouped by category.
 - Users can edit category order for the active run.
 - Users can finish a run.
-- Users can discard a run.
+- Users can discard a run from the … menu (with confirmation).
+- The navigation bar shows the run status instead of a title: start time (time only on the same day, weekday within the last week, date before that) with open and done counts.
+- Ticking and unticking play a light selection haptic; the success haptic is reserved for finishing a run.
+- VoiceOver reads each run row as a toggle with a Checked or Not checked value.
 - Finish and discard actions update history and remove the active run.
 
 Sources: `Features/ShoppingList/Views/SQLiteShoppingRunView.swift`, `Features/ShoppingList/Services/SQLiteShoppingRunService.swift`, `Domain/SQLite/SQLiteTables.swift`.
