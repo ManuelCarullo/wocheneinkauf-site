@@ -107,7 +107,7 @@ Sources: `Features/Items/Views/SQLiteItemDetailView.swift`, `Features/Items/View
 Current item categories:
 
 - Uncategorized
-- Produce
+- Vegetables
 - Fruit
 - Baked Goods
 - Baking Supplies
