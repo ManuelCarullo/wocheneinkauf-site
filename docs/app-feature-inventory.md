@@ -267,7 +267,7 @@ Sources: `Features/ShoppingList/Views/SQLiteShoppingListHistoryView.swift`, `Fea
 - Premium can be purchased, restored, or unlocked by redeeming an Apple offer code from the paywall.
 - Users can delete owned libraries when deletion is allowed.
 - Users can edit their profile display name.
-- Settings > Data > Export History shares a JSON file with every finished history entry from all libraries, including shared ones, with recipes, ingredients (amount, unit, note, skipped), basics, item categories, and counts of deleted recipes, recipe ingredients, or basics. Names are resolved against the current catalog. The file is built on device and only leaves it through the share sheet. Format: `GroceryListBuilder/docs/history-export.md`.
+- Settings > Data > Export History shares a JSON file with every finished history entry from all libraries, including shared ones, with recipes, ingredients (amount, unit, note, skipped), basics, item categories, and counts of deleted recipes, recipe ingredients, or basics. Names and amounts are kept as planned; entries from before 0.12 are resolved against the current catalog. The file is built on device and only leaves it through the share sheet. Format: `GroceryListBuilder/docs/history-export.md`.
 - Settings includes a top-right Help button with tab-by-tab guidance, a typical planning workflow, detailed plan adjustment instructions, iCloud sharing guidance, and support/privacy links.
 - Help links to the website user guide for full workflow instructions.
 - Debug builds include a diagnostics entry.
