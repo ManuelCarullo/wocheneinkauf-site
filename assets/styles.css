@@ -248,71 +248,33 @@ h1 {
   min-width: 0;
 }
 
-.phone-placeholder {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  width: min(100%, 330px);
-  aspect-ratio: 689 / 1500;
-  border-radius: 48px;
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
-  padding: 34px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, transparent), var(--surface)),
-    var(--surface);
-  box-shadow: var(--shadow);
-  text-align: center;
-}
-
-.screenshot-slot {
-  position: relative;
+.phone-screenshot,
+.app-screenshot {
+  display: block;
   overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
-.screenshot-slot picture,
-.screenshot-slot img {
+.phone-screenshot img,
+.app-screenshot img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
-.screenshot-slot img {
-  object-fit: cover;
+/* The hero phone capture keeps the device's rounded screen corners. */
+.phone-screenshot {
+  width: min(100%, 330px);
+  border-radius: 48px;
 }
 
-.phone-placeholder img {
-  object-fit: contain;
-}
-
-.screenshot-slot picture {
-  position: absolute;
-  inset: 0;
-}
-
-.phone-placeholder strong,
-.image-placeholder strong {
-  margin: 8px 0;
-  color: var(--text);
-  font-size: 1.3rem;
-}
-
-.phone-placeholder span,
-.image-placeholder span {
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.placeholder-label {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  border-radius: var(--radius-button);
-  padding: 0 12px;
-  background: var(--surface-selected);
-  color: var(--accent-strong);
-  font-size: 0.78rem;
-  font-weight: 760;
-  text-transform: uppercase;
+/* Portrait app captures in the workflow and household sections. */
+.app-screenshot {
+  width: min(100%, 260px);
+  margin: 0 auto 22px;
+  border-radius: 36px;
 }
 
 .section {
@@ -387,26 +349,8 @@ h1 {
   min-width: 0;
 }
 
-.image-placeholder {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  min-height: 260px;
-  margin-bottom: 22px;
-  border: 1px dashed color-mix(in srgb, var(--accent) 48%, var(--line));
-  border-radius: var(--radius-card);
-  padding: 28px;
-  background: color-mix(in srgb, var(--surface) 82%, var(--background));
-  text-align: center;
-}
-
-.image-placeholder.landscape {
-  aspect-ratio: 4 / 3;
-}
-
-.image-placeholder.portrait {
-  width: min(100%, 360px);
-  aspect-ratio: 3 / 4;
+.split-section .app-screenshot {
+  width: min(100%, 300px);
   justify-self: end;
   margin-bottom: 0;
 }
@@ -640,8 +584,8 @@ h1 {
     min-height: 0;
   }
 
-  .phone-placeholder {
-    width: min(100%, 350px);
+  .phone-screenshot {
+    width: min(100%, 300px);
   }
 
   .problem-list,
@@ -651,8 +595,8 @@ h1 {
     grid-template-columns: 1fr;
   }
 
-  .image-placeholder.portrait {
-    justify-self: stretch;
+  .split-section .app-screenshot {
+    justify-self: center;
   }
 
   .site-footer {
@@ -699,8 +643,7 @@ h1 {
     width: 100%;
   }
 
-  .phone-placeholder {
+  .phone-screenshot {
     border-radius: 42px;
-    padding: 28px;
   }
 }
