@@ -183,7 +183,7 @@ Sources: `Features/Recipes/Views/SQLiteRecipeEditorView.swift`, `Features/Recipe
 - Users can expand selected recipes to review ingredients through a standard disclosure row (Ingredients, with a chevron).
 - Users can skip individual recipe ingredients.
 - Users can override recipe ingredient amounts and units for the current plan.
-- Users can add a per-plan note to a selected basic or included recipe ingredient from Add Note in its amount editor, or from its long-press menu. Notes are edited in a sheet with Cancel and Done (Return adds a line); tapping a saved note opens it, and clearing the text removes it. Add Note is hidden for unselected basics and skipped ingredients.
+- Users can add a per-plan note to a selected basic or included recipe ingredient from Add Note in its amount editor, or from its long-press menu. Notes are edited in a sheet with the system ✕ and ✓ buttons (Return adds a line); tapping a saved note opens it, and clearing the text removes it. Add Note is hidden for unselected basics and skipped ingredients.
 - Empty recipes are disabled for shopping selection.
 - Users can select basics from catalog items.
 - Users can move existing Plan basics to another catalog category from the Plan row; this updates the reusable catalog item everywhere.
@@ -292,8 +292,12 @@ Sources: `GroceryListBuilder/Localizable.xcstrings`, `GroceryListBuilder/AGENTS.
 - Toasts announce messages through UIAccessibility.
 - The app uses haptic success feedback after saves and important shopping/history actions.
 - The profile onboarding layout adapts for Dynamic Type and hides its preview at large accessibility sizes or constrained heights.
+- Every screen supports text sizes up to AX5 (since 1.5.0). At accessibility sizes, Plan rows move their info button and switch under the name, and amount editors stack the amount field, the − and + buttons and the unit. Recipe and item names wrap instead of truncating. Icons and badges grow with the text.
+- The action buttons above the tab bar (Add to Shopping, Start Shopping, Finish Shopping, +) stop growing at the largest standard size, like the tab bar; at accessibility sizes, touch and hold one to see its label enlarged (Large Content Viewer).
+- Editors and the note sheet use the system ✕ and ✓ toolbar buttons (VoiceOver reads Cancel and Save or Done).
+- With Reduce Motion on, sliding transitions become fades and springy animations become short ease-outs.
 
-Sources: `App/UI/Toast.swift`, `App/ProfileOnboardingView.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListBasicsSection.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.swift`, `Features/ShoppingList/Views/SQLiteShoppingRunView.swift`.
+Sources: `App/UI/Toast.swift`, `App/ProfileOnboardingView.swift`, `App/UI/Theme/AppMotion.swift`, `Features/ShoppingList/Views/Components/ShoppingPlanRowControls.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListBasicsSection.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.swift`, `Features/ShoppingList/Views/SQLiteShoppingRunView.swift`.
 
 ## Privacy-Relevant Facts For Website Copy
 
