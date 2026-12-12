@@ -100,6 +100,7 @@ Sources: `Features/Items/Views/SQLiteItemsView.swift`, `Features/Items/Views/SQL
 - Existing item detail screens show which recipes use the item.
 - Existing item detail screens show shopping run usage metrics.
 - Items that are in use show delete guidance and cannot be deleted from the detail screen.
+- Deleting an item asks for confirmation in an action sheet anchored to the Delete button.
 
 Sources: `Features/Items/Views/SQLiteItemDetailView.swift`, `Features/Items/Views/SQLiteItemDetailSections.swift`, `Domain/ValueTypes/ItemAmount.swift`, `Domain/Logic/ItemAmountFormatting.swift`.
 
@@ -144,8 +145,8 @@ Source: `Domain/ValueTypes/ItemCategory.swift`.
 - Recipe rows show ingredient count.
 - Recipe rows show shopping run metrics, including number of shopping runs and last run date.
 - Recipe detail shows the recipe name, ingredient count, shopping run metrics, and a read-only ingredient list.
-- Recipe detail supports edit and delete actions.
-- Deleting a recipe asks for confirmation.
+- Recipe detail has an Edit text button in the toolbar and a Delete Recipe button below the ingredients.
+- Deleting a recipe asks for confirmation in an action sheet anchored to Delete Recipe.
 
 Sources: `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.swift`, `Features/Recipes/Views/SQLiteRecipeDetailView.swift`, `Domain/ValueTypes/ExportMetricsSummary.swift`, `Domain/ValueTypes/ExportMetricsFormatting.swift`.
 
@@ -195,7 +196,7 @@ Sources: `Features/Recipes/Views/SQLiteRecipeEditorView.swift`, `Features/Recipe
 - Basics contributed by selected recipes are labeled so users know they are already included.
 - Users can collapse all expanded plan recipes, basic categories, and amount editors from the Plan menu.
 - Users can hide unselected recipes and basics from the Plan menu while reviewing or editing selected items.
-- Users can edit the Plan Basics category order from the Plan menu.
+- Users can edit the Plan category order from the Plan menu. Plan switches to an in-place reorder list of all categories; each drag is saved immediately, and Done returns to the plan.
 - Users can clear the current draft.
 - Users can open plan activity from the Plan menu to review who changed recipes, ingredients, basics, amounts, units, notes, clear actions, and history restores.
 - Users can open shopping history from the Plan menu.
@@ -234,7 +235,8 @@ Source: `Domain/Logic/ShoppingListBuilder.swift`.
 - Users can swipe an open line to Next Store, which moves it into a synced section below the category groups, grouped by category; swiping it back returns it to its category, and Move All Back (section header or the … menu) returns every deferred line at once. Checking off a deferred line clears the deferral, and starting a new run from a stale run returns carried-over deferred lines to their categories.
 - Completed items are grouped in a disclosure section.
 - Remaining items are grouped by category.
-- Users can edit category order for the active run.
+- Users can edit category order for the active run in place from the … menu; each move is saved immediately.
+- With no active run, Shop shows an empty state with a Go to Plan button.
 - Users can finish a run.
 - Users can discard a run from the … menu (with confirmation).
 - The navigation bar shows the run status instead of a title: start time (time only on the same day, weekday within the last week, date before that) with open and done counts.
@@ -267,7 +269,7 @@ Sources: `Features/ShoppingList/Views/SQLiteShoppingListHistoryView.swift`, `Fea
 - Tapping a library makes it active; its info button opens the library detail screen.
 - The detail screen of an owned library shows its sharing status and offers Rename Library, Manage Sharing, and Delete Library (with a confirmation anchored to that button).
 - The detail screen of a shared-with-me library shows who shared it and the user's permission, without owner controls.
-- Non-premium owners see a Premium paywall before they can create or manage shared libraries.
+- Non-premium owners see a Premium paywall before they can create or manage shared libraries. The paywall closes with the standard close button.
 - Premium can be purchased, restored, or unlocked by redeeming an Apple offer code from the paywall.
 - Users can edit their display name in Settings > Profile > Name. The name is trimmed when editing ends, so names with spaces can be typed.
 - Settings > Data > Export History shares a JSON file with every finished history entry from all libraries, including shared ones, with recipes, ingredients (amount, unit, note, skipped), basics, item categories, and counts of deleted recipes, recipe ingredients, or basics. Names and amounts are kept as planned; entries from before 0.12 are resolved against the current catalog. The file is built on device and only leaves it through the share sheet. Format: `GroceryListBuilder/docs/history-export.md`.
