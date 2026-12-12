@@ -115,6 +115,7 @@ Current item categories:
 - Fruit
 - Baked Goods
 - Baking Supplies
+- Breakfast & Spreads
 - Deli/Prepared Foods
 - Dairy
 - Protein
@@ -147,6 +148,7 @@ Source: `Domain/ValueTypes/ItemCategory.swift`.
 - Recipe rows show ingredient count.
 - Recipe rows show shopping run metrics, including number of shopping runs and last run date.
 - Recipe detail shows the recipe name, ingredient count, shopping run metrics, and a read-only ingredient list.
+- A recipe can have one optional source link. Recipe detail shows it as a Source row with the site's host (for example chefkoch.de); tapping it opens the page in the browser.
 - Recipe detail has an Edit text button in the toolbar and a Delete Recipe button below the ingredients.
 - Deleting a recipe asks for confirmation in an action sheet anchored to Delete Recipe.
 
@@ -156,6 +158,7 @@ Sources: `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.
 
 - Recipe editor supports new and existing recipes. It is a system form in one sheet: further steps push inside it instead of opening another sheet.
 - A recipe requires a non-empty name.
+- The Source section takes an optional web link. A missing `https://` is added on save; anything that is not an http(s) web address blocks saving with a footer hint. Links sync with the recipe.
 - Ingredients are chosen from catalog items: Add Ingredient pushes the ingredient picker, and picking an item returns to the editor.
 - The ingredient picker supports search.
 - The picker suggests frequently used items.
@@ -233,6 +236,7 @@ Source: `Domain/Logic/ShoppingListBuilder.swift`.
 - Users can uncheck completed items.
 - Users can remove lines from the active run. The confirmation toast offers Undo, which restores the line with its amount, note, category, and position.
 - Users can swipe an open line to Next Store, which moves it into a synced section below the category groups, grouped by category; swiping it back returns it to its category, and Move All Back (section header or the … menu) returns every deferred line at once. Checking off a deferred line clears the deferral, and starting a new run from a stale run returns carried-over deferred lines to their categories.
+- Each open category header in Shop has a … menu with Move Behind Next Category and Move Before Previous Category. A move steps past the next or previous category that still has open items, is saved as the run category order, and leaves the items in this store's list (unlike Next Store). VoiceOver offers the same moves as actions on the header.
 - Completed items are grouped in a disclosure section.
 - Remaining items are grouped by category.
 - Users can edit category order for the active run in place from the … menu; each move is saved immediately.
