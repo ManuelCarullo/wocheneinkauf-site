@@ -56,6 +56,7 @@ Sources: `App/ContentView.swift`, `App/ProfileOnboardingView.swift`, `App/Profil
 - Settings lists each library once, in Your Libraries and Shared with You sections.
 - Each library's info button opens its detail screen.
 - Owned libraries can be renamed from their detail screen.
+- New Library and Rename in Settings open a small form with one name field and Cancel plus Create or Save. Creating the first library keeps its welcome screen, with a large Create Library button.
 - Any owned library can be deleted while at least one other library remains; deleting the active one switches to the first remaining library.
 - Shared libraries show who shared them and the user's permission in their detail screen.
 
@@ -82,12 +83,12 @@ Sources: `App/GroceryListBuilderApp.swift`, `App/PremiumEntitlements.swift`, `Ap
 
 - Catalog items are scoped to the active library.
 - Recipes and Plan basics draw from the reusable catalog.
-- Users create catalog items from the Plan + menu, the Plan empty search results, and the recipe ingredient picker.
+- Users create catalog items from the Plan + menu, the Plan empty search results, and the recipe ingredient picker (its + button or its empty search results).
 - Users can open item details from Plan basic rows, Plan recipe ingredient rows, and Recipe Detail ingredient rows.
 - Item deletion is blocked when recipes still reference the item.
 - Item names are normalized for duplicate detection, including diacritic folding and lowercase keys; new items and renamed items are rejected when that normalized name already exists in the library.
 
-Sources: `Features/Items/Views/SQLiteItemsView.swift`, `Features/Items/Views/SQLiteItemDetailView.swift`, `Domain/DataAccess/NormalizedName.swift`, `Domain/SQLite/SQLiteFeatureRepositories.swift`.
+Sources: `Features/Items/Views/SQLiteItemDetailView.swift`, `Domain/DataAccess/NormalizedName.swift`, `Domain/SQLite/SQLiteFeatureRepositories.swift`.
 
 ### Item Details
 
@@ -97,10 +98,11 @@ Sources: `Features/Items/Views/SQLiteItemsView.swift`, `Features/Items/Views/SQL
 - Default amount units include grams, kilograms, milliliters, and pieces.
 - Amount entry supports parsing typed values and optional units.
 - Items have an availability flag for recipe use.
-- Existing item detail screens show which recipes use the item.
+- Item details are a system form: name, a category menu, the recipe availability toggle, and the default amount.
+- Existing item detail screens list the recipes that use the item; each row opens that recipe.
 - Existing item detail screens show shopping run usage metrics.
-- Items that are in use show delete guidance and cannot be deleted from the detail screen.
-- Deleting an item asks for confirmation in an action sheet anchored to the Delete button.
+- Delete Item is a red row at the end of existing item details. Items that are in use show delete guidance under it and cannot be deleted.
+- Deleting an item asks for confirmation in an action sheet anchored to Delete Item.
 
 Sources: `Features/Items/Views/SQLiteItemDetailView.swift`, `Features/Items/Views/SQLiteItemDetailSections.swift`, `Domain/ValueTypes/ItemAmount.swift`, `Domain/Logic/ItemAmountFormatting.swift`.
 
@@ -152,17 +154,16 @@ Sources: `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.
 
 ### Recipe Editor And Ingredient Picker
 
-- Recipe editor supports new and existing recipes.
+- Recipe editor supports new and existing recipes. It is a system form in one sheet: further steps push inside it instead of opening another sheet.
 - A recipe requires a non-empty name.
-- Ingredients are chosen from catalog items.
+- Ingredients are chosen from catalog items: Add Ingredient pushes the ingredient picker, and picking an item returns to the editor.
 - The ingredient picker supports search.
 - The picker suggests frequently used items.
-- The picker lets users create a missing catalog item from the search text.
+- The picker creates missing catalog items with a + button or a New Item button in empty search results; the search text becomes the name. New Item pushes the item editor with Back and Save; saving adds the item to the recipe and returns to the editor, and Open Existing on a duplicate name adds the existing item instead.
 - Items already in the recipe are marked and disabled.
 - New ingredients inherit the catalog item's default amount when present.
-- Ingredients can be assigned amounts and units.
-- Ingredients can be reordered.
-- Ingredients can be removed.
+- Ingredients can be assigned amounts and units, and their catalog category can be changed from a menu under the name.
+- The ingredient list stays in edit mode: ingredients are reordered with the system drag handles and removed with the red delete control or a swipe.
 - Duplicate ingredients are prevented.
 
 Sources: `Features/Recipes/Views/SQLiteRecipeEditorView.swift`, `Features/Recipes/Views/Editor/SQLiteRecipeEditorIngredientsSection.swift`, `Features/Recipes/Views/Editor/RecipeEditorIngredientRow.swift`, `Features/Items/Views/SQLiteIngredientPickerView.swift`, `Features/Items/Views/SQLiteItemPickerPresentation.swift`.
