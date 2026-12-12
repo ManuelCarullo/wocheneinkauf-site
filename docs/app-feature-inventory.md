@@ -52,13 +52,14 @@ Sources: `App/ContentView.swift`, `App/ProfileOnboardingView.swift`, `App/Profil
 - Users start by creating a library or accepting a shared library.
 - A valid empty-library state exists until a library is created or accepted.
 - Users can create multiple libraries.
-- Users can switch the active library in Settings.
-- Libraries are grouped as owned and shared in Settings.
-- Owned libraries can be renamed.
-- Owned libraries can be deleted only when at least one other library remains.
-- Shared libraries show owner and permission context where available.
+- Users can switch the active library in Settings by tapping it; a checkmark marks the active one (announced as selected by VoiceOver).
+- Settings lists each library once, in Your Libraries and Shared with You sections.
+- Each library's info button opens its detail screen.
+- Owned libraries can be renamed from their detail screen.
+- Any owned library can be deleted while at least one other library remains; deleting the active one switches to the first remaining library.
+- Shared libraries show who shared them and the user's permission in their detail screen.
 
-Sources: `App/ContentView.swift`, `Features/Settings/Views/SQLiteSettingsView.swift`, `Features/Settings/Views/SQLiteSettingsLibraryPresentation.swift`, `App/UI/Components/SQLiteLibraryEditorSheet.swift`, `Domain/SQLite/SQLiteLibrarySelectionState.swift`.
+Sources: `App/ContentView.swift`, `Features/Settings/Views/SQLiteSettingsView.swift`, `Features/Settings/Views/SQLiteSettingsLibraryDetailView.swift`, `Features/Settings/Views/SQLiteSettingsLibraryPresentation.swift`, `App/UI/Components/SQLiteLibraryEditorSheet.swift`, `Domain/SQLite/SQLiteLibrarySelectionState.swift`.
 
 ### iCloud Sync And Sharing
 
@@ -263,21 +264,20 @@ Sources: `Features/ShoppingList/Views/SQLiteShoppingListHistoryView.swift`, `Fea
 
 ### Settings
 
-- Settings shows library selection and library management.
-- Users can create a library.
-- Users can rename owned libraries.
-- Users can manage sharing for owned libraries.
-- Shared-with-me libraries show an informational sharing row instead of owner sharing controls.
+- Settings is a standard iOS form with system row backgrounds in light and dark.
+- Your Libraries lists owned libraries and ends with a New Library row; Shared with You appears when libraries are shared with the user.
+- Tapping a library makes it active; its info button opens the library detail screen.
+- The detail screen of an owned library shows its sharing status and offers Rename Library, Manage Sharing, and Delete Library (with a confirmation anchored to that button).
+- The detail screen of a shared-with-me library shows who shared it and the user's permission, without owner controls.
 - Non-premium owners see a Premium paywall before they can create or manage shared libraries. The paywall closes with the standard close button.
 - Premium can be purchased, restored, or unlocked by redeeming an Apple offer code from the paywall.
-- Users can delete owned libraries when deletion is allowed.
-- Users can edit their profile display name.
+- Users can edit their display name in Settings > Profile > Name. The name is trimmed when editing ends, so names with spaces can be typed.
 - Settings > Data > Export History shares a JSON file with every finished history entry from all libraries, including shared ones, with recipes, ingredients (amount, unit, note, skipped), basics, item categories, and counts of deleted recipes, recipe ingredients, or basics. Names and amounts are kept as planned; entries from before 0.12 are resolved against the current catalog. The file is built on device and only leaves it through the share sheet. Format: `GroceryListBuilder/docs/history-export.md`.
 - Settings includes a top-right Help button with tab-by-tab guidance, a typical planning workflow, detailed plan adjustment instructions, iCloud sharing guidance, and support/privacy links.
 - Help links to the website user guide for full workflow instructions.
 - Debug builds include a diagnostics entry.
 
-Sources: `Features/Settings/Views/SQLiteSettingsView.swift`, `Features/Settings/Views/SQLiteSettingsRows.swift`, `Features/Settings/Views/SQLiteSettingsLibraryPresentation.swift`, `Features/Settings/Views/PremiumLibrarySharingPaywallView.swift`, `Features/Settings/Views/SQLiteHelpView.swift`, `Features/Settings/Views/SQLiteDiagnosticsView.swift`, `Features/HistoryExport/`.
+Sources: `Features/Settings/Views/SQLiteSettingsView.swift`, `Features/Settings/Views/SQLiteSettingsRows.swift`, `Features/Settings/Views/SQLiteSettingsLibraryDetailView.swift`, `Features/Settings/Views/SQLiteSettingsLibraryPresentation.swift`, `Features/Settings/Views/PremiumLibrarySharingPaywallView.swift`, `Features/Settings/Views/SQLiteHelpView.swift`, `Features/Settings/Views/SQLiteDiagnosticsView.swift`, `Features/HistoryExport/`.
 
 ### Localization
 
