@@ -56,7 +56,7 @@ Sources: `App/ContentView.swift`, `App/ProfileOnboardingView.swift`, `App/Profil
 - Settings lists each library once, in Your Libraries and Shared with You sections.
 - Each library's info button opens its detail screen.
 - Owned libraries can be renamed from their detail screen.
-- New Library and Rename in Settings open a small form with one name field and Cancel plus Create or Save. Creating the first library keeps its welcome screen, with a large Create Library button.
+- New Library and Rename in Settings open a small form with one name field and the system ✕ and ✓ buttons. Creating the first library keeps its welcome screen, with a large Create Library button.
 - Any owned library can be deleted while at least one other library remains; deleting the active one switches to the first remaining library.
 - Shared libraries show who shared them and the user's permission in their detail screen.
 
@@ -159,7 +159,7 @@ Sources: `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.
 - Ingredients are chosen from catalog items: Add Ingredient pushes the ingredient picker, and picking an item returns to the editor.
 - The ingredient picker supports search.
 - The picker suggests frequently used items.
-- The picker creates missing catalog items with a + button or a New Item button in empty search results; the search text becomes the name. New Item pushes the item editor with Back and Save; saving adds the item to the recipe and returns to the editor, and Open Existing on a duplicate name adds the existing item instead.
+- The picker creates missing catalog items with a + button or a New Item button in empty search results; the search text becomes the name. New Item pushes the item editor with Back and ✓; saving adds the item to the recipe and returns to the editor, and Open Existing on a duplicate name adds the existing item instead.
 - Items already in the recipe are marked and disabled.
 - New ingredients inherit the catalog item's default amount when present.
 - Ingredients can be assigned amounts and units, and their catalog category can be changed from a menu under the name.
@@ -179,14 +179,14 @@ Sources: `Features/Recipes/Views/SQLiteRecipeEditorView.swift`, `Features/Recipe
 - A + button next to Start Shopping opens a menu to create a New Recipe or New Item at any time. It stays reachable above the keyboard while search has focus.
 - When a search has no matches, the empty state offers New Recipe and New Item.
 - Both create sheets open with any typed search text as the name. After saving, the search field is set to the created name with the keyboard down, so the new entry is visible and can be toggled. New entries are not selected automatically.
-- Recipe and item create sheets check the name while typing and show the result directly under the name field: an exact name match (ignoring case and accents) disables Save and offers Open Existing; similar names (plurals, word order, typos, contained names, shared German compound heads like -tomaten or -zwiebeln) show a warning with open rows but still allow saving.
+- Recipe and item create sheets check the name while typing and show the result directly under the name field: an exact name match (ignoring case and accents) disables ✓ and offers Open Existing; similar names (plurals, word order, typos, contained names, shared German compound heads like -tomaten or -zwiebeln) show a warning with open rows but still allow saving.
 - When spelling finds nothing and Apple Intelligence is available, the sheet asks the on-device Foundation Models language model, after a short typing pause, for existing names with the same meaning (synonyms, translations, close substitutes) and shows them as "Possibly the same". The lookup starts 0.3 seconds after typing stops; while the model runs, a small "Checking for similar entries…" indicator appears under the name field, and each confirmed match appears as soon as it is found. Long lists are sent in batches of 150 names. Names are processed on device only; without Apple Intelligence this step is skipped.
 - Tapping a Plan row toggles it like its switch, in and out of search: it selects or deselects recipes and basics and includes or skips recipe ingredients. Disabled (empty) recipes ignore taps.
 - Every Plan row has a trailing info button that opens Recipe or Item Details; long-press menus offer the same actions.
 - Users can expand selected recipes to review ingredients through a standard disclosure row (Ingredients, with a chevron).
 - Users can skip individual recipe ingredients.
 - Users can override recipe ingredient amounts and units for the current plan.
-- Users can add a per-plan note to a selected basic or included recipe ingredient from Add Note in its amount editor, or from its long-press menu. Notes are edited in a sheet with Cancel and Done (Return adds a line); tapping a saved note opens it, and clearing the text removes it. Add Note is hidden for unselected basics and skipped ingredients.
+- Users can add a per-plan note to a selected basic or included recipe ingredient from Add Note in its amount editor, or from its long-press menu. Notes are edited in a sheet with the system ✕ and ✓ buttons (Return adds a line); tapping a saved note opens it, and clearing the text removes it. Add Note is hidden for unselected basics and skipped ingredients.
 - Empty recipes are disabled for shopping selection.
 - Users can select basics from catalog items.
 - Users can move existing Plan basics to another catalog category from the Plan row; this updates the reusable catalog item everywhere.
@@ -295,8 +295,12 @@ Sources: `GroceryListBuilder/Localizable.xcstrings`, `GroceryListBuilder/AGENTS.
 - Toasts announce messages through UIAccessibility.
 - The app uses haptic success feedback after saves and important shopping/history actions.
 - The profile onboarding layout adapts for Dynamic Type and hides its preview at large accessibility sizes or constrained heights.
+- Every screen supports text sizes up to AX5 (since 1.5.0). At accessibility sizes, Plan rows move their info button and switch under the name, and amount editors stack the amount field, the − and + buttons and the unit. Recipe and item names wrap instead of truncating. Icons and badges grow with the text.
+- The action buttons above the tab bar (Add to Shopping, Start Shopping, Finish Shopping, +) stop growing at the largest standard size, like the tab bar; at accessibility sizes, touch and hold one to see its label enlarged (Large Content Viewer).
+- Editors and the note sheet use the system ✕ and ✓ toolbar buttons (VoiceOver reads Cancel and Save or Done).
+- With Reduce Motion on, sliding transitions become fades and springy animations become short ease-outs.
 
-Sources: `App/UI/Toast.swift`, `App/ProfileOnboardingView.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListBasicsSection.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.swift`, `Features/ShoppingList/Views/SQLiteShoppingRunView.swift`.
+Sources: `App/UI/Toast.swift`, `App/ProfileOnboardingView.swift`, `App/UI/Theme/AppMotion.swift`, `Features/ShoppingList/Views/Components/ShoppingPlanRowControls.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListBasicsSection.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.swift`, `Features/ShoppingList/Views/SQLiteShoppingRunView.swift`.
 
 ## Privacy-Relevant Facts For Website Copy
 
