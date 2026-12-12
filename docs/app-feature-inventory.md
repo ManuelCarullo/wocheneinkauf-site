@@ -2,7 +2,7 @@
 
 Source document for future website, App Store, support, and general user documentation copy.
 Collected from the iOS app codebase on 2026-05-01.
-Last updated: 2026-05-31.
+Last updated: 2026-12-10.
 
 ## Product Summary
 
@@ -84,7 +84,7 @@ Sources: `App/GroceryListBuilderApp.swift`, `App/PremiumEntitlements.swift`, `Ap
 - Catalog items are scoped to the active library.
 - Recipes and Plan basics draw from the reusable catalog.
 - Users create catalog items from the Plan + menu, the Plan empty search results, and the recipe ingredient picker (its + button or its empty search results).
-- Users can open item details from Plan basic rows, Plan recipe ingredient rows, and Recipe Detail ingredient rows.
+- Users can open item details from the info button on Plan basic rows and Plan recipe ingredient rows, and from Recipe Detail ingredient rows.
 - Item deletion is blocked when recipes still reference the item.
 - Item names are normalized for duplicate detection, including diacritic folding and lowercase keys; new items and renamed items are rejected when that normalized name already exists in the library.
 
@@ -142,7 +142,7 @@ Source: `Domain/ValueTypes/ItemCategory.swift`.
 - Recipes are listed alphabetically.
 - Users can search recipes from Plan.
 - Users create new recipes from the Plan + menu or the Plan empty search results; the editor opens with any typed search text as the name.
-- Users can open recipe details from a Plan recipe long-press menu.
+- Users can open recipe details from the info button on a Plan recipe row (also in its long-press menu).
 - Users can edit and delete recipes from recipe detail.
 - Recipe rows show ingredient count.
 - Recipe rows show shopping run metrics, including number of shopping runs and last run date.
@@ -172,26 +172,25 @@ Sources: `Features/Recipes/Views/SQLiteRecipeEditorView.swift`, `Features/Recipe
 
 - The Plan tab builds the next shopping plan.
 - Plan is the default main tab for new sessions.
-- The plan screen shows a draft summary.
+- The navigation subtitle under Plan summarizes the draft (or, with an active run, how many items Add to Shopping adds).
 - Users can select recipes.
-- One search field pinned at the top of Plan searches recipes and basics together. While searching, the draft summary is hidden and matches are listed under Recipes and Basics.
+- One search field pinned at the top of Plan searches recipes and basics together. While searching, matches are listed under Recipes and Basics.
 - Plan search finds existing recipes and basics even when unselected entries are hidden.
 - A + button next to Start Shopping opens a menu to create a New Recipe or New Item at any time. It stays reachable above the keyboard while search has focus.
 - When a search has no matches, the empty state offers New Recipe and New Item.
 - Both create sheets open with any typed search text as the name. After saving, the search field is set to the created name with the keyboard down, so the new entry is visible and can be toggled. New entries are not selected automatically.
 - Recipe and item create sheets check the name while typing and show the result directly under the name field: an exact name match (ignoring case and accents) disables Save and offers Open Existing; similar names (plurals, word order, typos, contained names, shared German compound heads like -tomaten or -zwiebeln) show a warning with open rows but still allow saving.
 - When spelling finds nothing and Apple Intelligence is available, the sheet asks the on-device Foundation Models language model, after a short typing pause, for existing names with the same meaning (synonyms, translations, close substitutes) and shows them as "Possibly the same". The lookup starts 0.3 seconds after typing stops; while the model runs, a small "Checking for similar entries…" indicator appears under the name field, and each confirmed match appears as soon as it is found. Long lists are sent in batches of 150 names. Names are processed on device only; without Apple Intelligence this step is skipped.
-- Users can long-press recipes to open recipe details.
-- Users can expand selected recipes to review ingredients.
+- Tapping a Plan row toggles it like its switch, in and out of search: it selects or deselects recipes and basics and includes or skips recipe ingredients. Disabled (empty) recipes ignore taps.
+- Every Plan row has a trailing info button that opens Recipe or Item Details; long-press menus offer the same actions.
+- Users can expand selected recipes to review ingredients through a standard disclosure row (Ingredients, with a chevron).
 - Users can skip individual recipe ingredients.
 - Users can override recipe ingredient amounts and units for the current plan.
-- Users can long-press selected basics to open note and category actions.
-- Users can long-press basics and recipe ingredients to open item details.
-- Users can long-press included recipe ingredients to add per-plan notes.
+- Users can add a per-plan note to a selected basic or included recipe ingredient from Add Note in its amount editor, or from its long-press menu. Notes are edited in a sheet with Cancel and Done (Return adds a line); tapping a saved note opens it, and clearing the text removes it. Add Note is hidden for unselected basics and skipped ingredients.
 - Empty recipes are disabled for shopping selection.
 - Users can select basics from catalog items.
 - Users can move existing Plan basics to another catalog category from the Plan row; this updates the reusable catalog item everywhere.
-- Basics are grouped by category.
+- Basics are grouped by category in standard disclosure rows that show the item count.
 - Users can edit basic amounts and units for the current plan.
 - Plan notes are carried into the active shopping run and restored through shopping history.
 - Basics contributed by selected recipes are labeled so users know they are already included.
@@ -359,7 +358,7 @@ grocery list, shopping list, meal planning, recipes, household, shared list, iCl
 - Sharing a library with another iCloud user.
 - Accepting a shared library.
 - Adding quick items directly in Plan Basics.
-- Opening item details from Plan and Recipe Detail long-press menus.
+- Opening item details from Plan info buttons and Recipe Detail.
 - Creating a recipe.
 - Adding ingredients from the catalog.
 - Creating a new ingredient while editing a recipe.
