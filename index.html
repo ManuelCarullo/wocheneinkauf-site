@@ -11,12 +11,13 @@
     <link rel="alternate" hreflang="en" href="https://wocheneinkauf.carullo.dev/">
     <link rel="alternate" hreflang="de" href="https://wocheneinkauf.carullo.dev/de/">
     <link rel="alternate" hreflang="x-default" href="https://wocheneinkauf.carullo.dev/">
+    <link rel="icon" type="image/png" href="assets/app-icon.png">
     <link rel="stylesheet" href="assets/styles.css">
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="./" aria-label="Wocheneinkauf home">
-        <span class="brand-mark" aria-hidden="true">W</span>
+        <img class="brand-mark" src="assets/app-icon.png" alt="" width="38" height="38">
         <span>Wocheneinkauf</span>
       </a>
       <div class="header-actions">
@@ -32,6 +33,7 @@
       <section class="hero">
         <div class="hero-inner">
           <div class="hero-copy">
+            <img class="hero-icon" src="./assets/app-icon.png" alt="" width="88" height="88" />
             <p class="eyebrow">Recipes to reusable shopping plans</p>
             <h1 class="hero-title"><span>Wochen</span><span>einkauf</span></h1>
             <p class="lead">
@@ -39,9 +41,16 @@
               your household buys again and again, then turn them into a ready-to-shop plan.
             </p>
             <div class="actions">
-              <a class="button primary" href="./support/">Get support</a>
+              <a class="store-badge" href="https://apps.apple.com/app/id6759492240">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="./assets/app-store/badge-en-white.svg" />
+                  <img src="./assets/app-store/badge-en-black.svg" alt="Download on the App Store" width="156" height="52" />
+                </picture>
+              </a>
+              <a class="button" href="./support/">Get support</a>
               <a class="button" href="./privacy/">Read privacy policy</a>
             </div>
+            <p class="store-note">Not yet available in the EU.</p>
           </div>
 
           <div class="hero-media">
@@ -184,7 +193,13 @@
           adapt it, and shop again.
         </p>
         <div class="actions">
-          <a class="button primary" href="./support/">Get support</a>
+          <a class="store-badge" href="https://apps.apple.com/app/id6759492240">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="./assets/app-store/badge-en-white.svg" />
+              <img src="./assets/app-store/badge-en-black.svg" alt="Download on the App Store" width="156" height="52" />
+            </picture>
+          </a>
+          <a class="button" href="./support/">Get support</a>
           <a class="button" href="./privacy/">Read privacy policy</a>
         </div>
       </section>
