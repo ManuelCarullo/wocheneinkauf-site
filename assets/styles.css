@@ -490,8 +490,7 @@ h1 {
   font-weight: 780;
 }
 
-.guide-note,
-.guide-shot {
+.guide-note {
   margin-top: 26px;
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -507,36 +506,6 @@ h1 {
 
 .guide-note strong {
   color: var(--text);
-}
-
-.guide-shot {
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--surface-selected) 62%, transparent), transparent),
-    var(--surface-secondary);
-}
-
-.guide-shot span {
-  display: inline-flex;
-  min-height: 28px;
-  align-items: center;
-  margin-bottom: 12px;
-  border-radius: var(--radius-button);
-  padding: 0 10px;
-  background: var(--surface-selected);
-  color: var(--accent-strong);
-  font-size: 0.75rem;
-  font-weight: 780;
-  text-transform: uppercase;
-}
-
-.guide-shot strong {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 1.12rem;
-}
-
-.guide-shot p {
-  margin-bottom: 0;
 }
 
 .site-footer {
@@ -654,4 +623,22 @@ h1 {
   .phone-screenshot {
     --screen-radius: 38px;
   }
+}
+
+/* Guide screenshots: a framed phone with a short caption below. */
+.guide-figure {
+  margin: 34px 0 0;
+}
+
+.guide-figure .app-screenshot {
+  margin-bottom: 14px;
+}
+
+.guide-figure figcaption {
+  max-width: 420px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
 }
