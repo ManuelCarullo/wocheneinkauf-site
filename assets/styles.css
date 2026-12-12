@@ -88,16 +88,11 @@ a:hover {
   text-decoration: none;
 }
 
+/* The app icon, rendered from the app's Icon Composer file with its own rounded shape. */
 .brand-mark {
-  display: grid;
+  display: block;
   width: 38px;
   height: 38px;
-  place-items: center;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-bright));
-  color: var(--on-accent);
-  font-size: 20px;
-  box-shadow: 0 12px 28px rgba(14, 117, 104, 0.22);
 }
 
 .nav {
@@ -238,6 +233,27 @@ h1 {
   background: linear-gradient(135deg, var(--accent), var(--accent-bright));
   color: var(--on-accent);
   box-shadow: 0 18px 38px rgba(14, 117, 104, 0.26);
+}
+
+/* The hero icon is decorative: the app name follows in the heading. */
+.hero-icon {
+  display: block;
+  width: 88px;
+  height: 88px;
+  margin: 0 0 22px -4px;
+}
+
+/* Apple's App Store badge, kept at the height of the pill buttons beside it. */
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 12px;
+}
+
+.store-badge img {
+  display: block;
+  width: auto;
+  height: 52px;
 }
 
 .hero-media {
@@ -618,6 +634,10 @@ h1 {
 
   .button {
     width: 100%;
+  }
+
+  .store-badge {
+    align-self: flex-start;
   }
 
   .phone-screenshot {

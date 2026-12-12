@@ -11,12 +11,13 @@
     <link rel="alternate" hreflang="en" href="https://wocheneinkauf.carullo.dev/">
     <link rel="alternate" hreflang="de" href="https://wocheneinkauf.carullo.dev/de/">
     <link rel="alternate" hreflang="x-default" href="https://wocheneinkauf.carullo.dev/">
+    <link rel="icon" type="image/png" href="../assets/app-icon.png">
     <link rel="stylesheet" href="../assets/styles.css">
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="./" aria-label="Wocheneinkauf">
-        <span class="brand-mark" aria-hidden="true">W</span>
+        <img class="brand-mark" src="../assets/app-icon.png" alt="" width="38" height="38">
         <span>Wocheneinkauf</span>
       </a>
       <div class="header-actions">
@@ -32,6 +33,7 @@
       <section class="hero">
         <div class="hero-inner">
           <div class="hero-copy">
+            <img class="hero-icon" src="../assets/app-icon.png" alt="" width="88" height="88" />
             <p class="eyebrow">Rezepte zu wiederverwendbaren Einkaufsplänen</p>
             <h1 class="hero-title"><span>Wochen</span><span>einkauf</span></h1>
             <p class="lead">
@@ -40,7 +42,13 @@
               Einkaufsplan.
             </p>
             <div class="actions">
-              <a class="button primary" href="./support/">Support</a>
+              <a class="store-badge" href="https://apps.apple.com/app/id6759492240">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="../assets/app-store/badge-de-white.svg" />
+                  <img src="../assets/app-store/badge-de-black.svg" alt="Laden im App Store" width="156" height="52" />
+                </picture>
+              </a>
+              <a class="button" href="./support/">Support</a>
               <a class="button" href="../datenschutz/">Datenschutz lesen</a>
             </div>
           </div>
@@ -185,7 +193,13 @@
           einen alten Plan zurück, passe ihn an und kaufe wieder damit ein.
         </p>
         <div class="actions">
-          <a class="button primary" href="./support/">Support</a>
+          <a class="store-badge" href="https://apps.apple.com/app/id6759492240">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/app-store/badge-de-white.svg" />
+              <img src="../assets/app-store/badge-de-black.svg" alt="Laden im App Store" width="156" height="52" />
+            </picture>
+          </a>
+          <a class="button" href="./support/">Support</a>
           <a class="button" href="../datenschutz/">Datenschutz lesen</a>
         </div>
       </section>
