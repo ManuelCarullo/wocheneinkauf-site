@@ -70,7 +70,9 @@ Sources: `App/ContentView.swift`, `Features/Settings/Views/SQLiteSettingsView.sw
 - Owned libraries can be shared through Apple's CloudKit sharing UI.
 - Sharing uses private/read-write permissions.
 - Incoming shared libraries are accepted through the app and scene delegate paths.
-- The app checks iCloud libraries during startup before continuing.
+- At launch the app starts fetching from iCloud right away instead of waiting for the system to schedule the first sync.
+- While no library is on the device, the start screen looks up iCloud directly: it shows "Looking for your libraries" while checking, "Loading your library from iCloud" while a shared or owned library is still downloading, and the empty state once nothing is on its way. Create New Library stays available on both loading screens.
+- Pulling down in Settings syncs with iCloud right away.
 - Sync and sharing errors are surfaced as user-facing alerts.
 - Runtime maintenance runs at launch and foreground activation to repair sync-induced duplicate or orphaned data.
 - Creating or managing shared libraries as the owner is gated by Premium.
