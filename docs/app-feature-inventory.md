@@ -99,6 +99,7 @@ Sources: `Features/Items/Views/SQLiteItemDetailView.swift`, `Domain/DataAccess/N
 - Amount entry supports parsing typed values and optional units.
 - Items have an availability flag for recipe use.
 - Item details are a system form: name, a category menu, the recipe availability toggle, and the default amount.
+- New items start as Uncategorized. With Apple Intelligence, the New Item sheet asks the on-device Foundation Models language model for a category that fits the name: right away for a name the sheet opened with, otherwise 0.3 seconds after typing stops. A row under Category shows "Suggesting a category…" with a spinner, then "Suggestion" with the category and a Use button. The suggestion is only applied when the user taps Use. The row appears only while the category is still Uncategorized; once the user picks a category, by hand or with Use, no further suggestions are made. When no category fits, the row disappears. Names are processed on device only; without Apple Intelligence the row never appears. Editing an existing item never suggests a category.
 - Existing item detail screens list the recipes that use the item; each row opens that recipe.
 - Existing item detail screens show shopping run usage metrics.
 - Delete Item is a red row at the end of existing item details. Items that are in use show delete guidance under it and cannot be deleted.
@@ -133,7 +134,7 @@ Current item categories:
 - Other
 
 Categories have localized titles and system symbols for UI grouping. Uncategorized is the first
-default category, but users can move it through manual category ordering.
+default category and the one new items start in, but users can move it through manual category ordering.
 
 Source: `Domain/ValueTypes/ItemCategory.swift`.
 
