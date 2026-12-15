@@ -202,6 +202,7 @@ Sources: `Features/Recipes/Views/SQLiteRecipeEditorView.swift`, `Features/Recipe
 - Basics contributed by selected recipes are labeled so users know they are already included.
 - Users can collapse all expanded plan recipes, basic categories, and amount editors from the Plan menu.
 - Users can hide unselected recipes and basics from the Plan menu while reviewing or editing selected items.
+- Plan orders recipes, and basics within each category, by Most Used by default: entries picked often and recently in the library's last 100 finished shopping runs come first (each older run counts 0.9 times the next newer one), then the rest by name. Basics count only when picked as a basic, not through a recipe. Sort By in the Plan menu switches to Name; the choice is stored per device. Search results follow the same order.
 - Users can edit the Plan category order from the Plan menu. Plan switches to an in-place reorder list of all categories; each drag is saved immediately, and Done returns to the plan.
 - Users can clear the current draft.
 - Users can open plan activity from the Plan menu to review who changed recipes, ingredients, basics, amounts, units, notes, clear actions, and history restores.
