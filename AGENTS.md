@@ -13,6 +13,7 @@ Keep this file specific to the static website. Follow the workspace `../AGENTS.m
 
 - This repository is a static GitHub Pages site published from the repository root.
 - Site changes do not need feature branches; commit them directly on `main` unless the user explicitly requests a branch.
+- Exception: docs for an app feature (guide pages, feature inventory) go in a PR that is merged only once the app version shipping that feature is live on the App Store.
 - The page hierarchy is mirrored by language:
   - English: `/`, `/privacy/`, `/guide/`, `/support/`
   - German: `/de/`, `/datenschutz/`, `/de/guide/`, `/de/support/`
