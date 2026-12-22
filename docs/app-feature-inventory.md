@@ -154,6 +154,7 @@ Source: `Domain/ValueTypes/ItemCategory.swift`.
 - A recipe can have one optional source link. Recipe detail shows it as a Source row with the site's host (for example chefkoch.de); tapping it opens the page in the browser.
 - Recipe detail has an Edit text button in the toolbar and a Delete Recipe button below the ingredients.
 - Deleting a recipe asks for confirmation in an action sheet anchored to Delete Recipe.
+- Recipes can be added in bulk with a recipe import from Settings > Recipes (see Settings).
 
 Sources: `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.swift`, `Features/Recipes/Views/SQLiteRecipeDetailView.swift`, `Domain/ValueTypes/ExportMetricsSummary.swift`, `Domain/ValueTypes/ExportMetricsFormatting.swift`.
 
@@ -281,12 +282,15 @@ Sources: `Features/ShoppingList/Views/SQLiteShoppingListHistoryView.swift`, `Fea
 - Non-premium owners see a Premium paywall before they can create or manage shared libraries. The paywall closes with the standard close button.
 - Premium can be purchased, restored, or unlocked by redeeming an Apple offer code from the paywall.
 - Users can edit their display name in Settings > Profile > Name. The name is trimmed when editing ends, so names with spaces can be typed.
+- Recipe import and catalog export are in private testing (as of 2026-12): they show only in Debug builds and for allowlisted iCloud accounts, so don't promote them yet.
+- Settings > Recipes > Import Recipes reads a recipe file (JSON, typically written by an AI assistant from online recipes) chosen in Files or pasted from the clipboard, and adds its recipes to the open library after a review. Ingredients use the library's item with the same normalized name; others become new items with the file's category, which the user can point at an existing item. A matched item with "for recipes" off is turned on; matched items keep their category. The same item twice in a recipe is merged. Recipes whose name is taken start unchecked and get a numbered name ("Name 2") when checked. Unsupported amounts and invalid source links are left out and shown. Everything is saved in one step. Disabled in shared libraries the user can only view.
+- Settings > Recipes > Export Catalog shares a JSON file with the open library's items (name, category, default amount) and recipe names, plus the allowed categories and units, so an assistant can reuse the exact item names. Format of both files: `GroceryListBuilder/docs/recipe-import.md`.
 - Settings > Data > Export History shares a JSON file with every finished history entry from all libraries, including shared ones, with recipes, ingredients (amount, unit, note, skipped), basics, item categories, and counts of deleted recipes, recipe ingredients, or basics. Names and amounts are kept as planned; entries from before 0.12 are resolved against the current catalog. The file is built on device and only leaves it through the share sheet. Format: `GroceryListBuilder/docs/history-export.md`.
 - Settings includes a top-right Help button with tab-by-tab guidance, a typical planning workflow, detailed plan adjustment instructions, iCloud sharing guidance, and support/privacy links.
 - Help links to the website user guide for full workflow instructions.
 - Debug builds include a diagnostics entry.
 
-Sources: `Features/Settings/Views/SQLiteSettingsView.swift`, `Features/Settings/Views/SQLiteSettingsRows.swift`, `Features/Settings/Views/SQLiteSettingsLibraryDetailView.swift`, `Features/Settings/Views/SQLiteSettingsLibraryPresentation.swift`, `Features/Settings/Views/PremiumLibrarySharingPaywallView.swift`, `Features/Settings/Views/SQLiteHelpView.swift`, `Features/Settings/Views/SQLiteDiagnosticsView.swift`, `Features/HistoryExport/`.
+Sources: `Features/Settings/Views/SQLiteSettingsView.swift`, `Features/Settings/Views/SQLiteSettingsRows.swift`, `Features/Settings/Views/SQLiteSettingsLibraryDetailView.swift`, `Features/Settings/Views/SQLiteSettingsLibraryPresentation.swift`, `Features/Settings/Views/PremiumLibrarySharingPaywallView.swift`, `Features/Settings/Views/SQLiteHelpView.swift`, `Features/Settings/Views/SQLiteDiagnosticsView.swift`, `Features/HistoryExport/`, `Features/RecipeImport/`, `Features/CatalogExport/`.
 
 ### Localization
 
@@ -319,6 +323,7 @@ Sources: `App/UI/Toast.swift`, `App/ProfileOnboardingView.swift`, `App/UI/Theme/
 - Shared libraries are only shared through Apple iCloud sharing.
 - The profile display name can be visible to people sharing a library because it is used for change attribution and history attribution.
 - The codebase search found no analytics, ads, or third-party tracking SDK references in the app source.
+- Catalog export writes a JSON file of one library's items and recipe names on device; it leaves the device only when the user shares it. Recipe import reads a file or pasted text the user provides and sends nothing anywhere.
 - History export writes a JSON file on device, including display names of whoever started each shopping run; it leaves the device only when the user shares it.
 - Privacy-sensitive data flows found in the app are local app storage, iCloud/CloudKit sync and sharing, the display-name default from device name, and shared shopping audit metadata.
 
