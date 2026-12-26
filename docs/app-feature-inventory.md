@@ -167,6 +167,7 @@ Sources: `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.
 - A recipe requires a non-empty name.
 - The Source section takes an optional web link. A missing `https://` is added on save; anything that is not an http(s) web address blocks saving with a footer hint. Links sync with the recipe.
 - The Tags row opens a checklist of the library's tags, the unused starter tags Fast, Easy and Cheap, and a New Tag field. Names that differ only in case or accents count as the same tag. Tag changes are saved with the recipe.
+- With Apple Intelligence, the editor asks the on-device Foundation Models language model which tags fit the recipe, for new and existing recipes. It needs a name and at least one ingredient, asks right away for a recipe opened for editing, and asks again 0.8 seconds after the name or ingredients change. Up to two suggestions appear under the Tags row, each with a Use button; a tag is only added when the user taps Use. Suggestions come from the library's own tags and from Soup, Salad, Pasta, Rice, Potatoes, Fish, Meat and Vegetarian. If the library already has a tag with the same meaning, such as "Nudeln" for Pasta, that one is suggested. Fast, Easy, Cheap and Vegan are never suggested, even if the library uses them. Without Apple Intelligence, no suggestions appear.
 - Ingredients are chosen from catalog items: Add Ingredient pushes the ingredient picker, and picking an item returns to the editor.
 - The ingredient picker supports search.
 - The picker suggests frequently used items.
