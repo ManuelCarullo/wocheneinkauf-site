@@ -196,7 +196,7 @@ Sources: `Features/Recipes/Views/SQLiteRecipeEditorView.swift`, `Features/Recipe
 - Empty recipes are disabled for shopping selection.
 - Users can select basics from catalog items.
 - Users can move existing Plan basics to another catalog category from the Plan row; this updates the reusable catalog item everywhere.
-- Basics are grouped by category in standard disclosure rows that show the item count.
+- Basics are grouped by category in standard disclosure rows that show the visible item count. When any Basics switches are on, a checkmark and count show how many are on in that category, even when collapsed. Ingredients included only through recipes do not count.
 - Users can edit basic amounts and units for the current plan.
 - Plan notes are carried into the active shopping run and restored through shopping history.
 - Basics contributed by selected recipes are labeled so users know they are already included.
