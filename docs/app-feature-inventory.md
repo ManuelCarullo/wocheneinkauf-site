@@ -58,7 +58,7 @@ Sources: `App/ContentView.swift`, `App/ProfileOnboardingView.swift`, `App/Profil
 - Owned libraries can be renamed from their detail screen.
 - New Library and Rename in Settings open a small form with one name field and the system ✕ and ✓ buttons. Creating the first library keeps its welcome screen, with a large Create Library button.
 - Any owned library can be deleted while at least one other library remains; deleting the active one switches to the first remaining library.
-- The library detail screen opens Tags, which lists the library's tags with their recipe counts. A tag can be renamed or deleted for all recipes at once; deleting asks for confirmation, and renaming to an existing tag merges the two. Shared libraries the user can't edit show the list read-only.
+- The library detail screen opens Tags, which lists the library's tags with their recipe counts. A tag can be renamed or deleted for all recipes at once; deleting asks for confirmation, and renaming to an existing tag merges the two. The same editor changes the tag's icon. Shared libraries the user can't edit show the list read-only.
 - Shared libraries show who shared them and the user's permission in their detail screen.
 
 Sources: `App/ContentView.swift`, `Features/Settings/Views/SQLiteSettingsView.swift`, `Features/Settings/Views/SQLiteSettingsLibraryDetailView.swift`, `Features/Settings/Views/SQLiteSettingsLibraryPresentation.swift`, `Features/Settings/Views/SQLiteLibraryTagsView.swift`, `App/UI/Components/SQLiteLibraryEditorSheet.swift`, `Domain/SQLite/SQLiteLibrarySelectionState.swift`.
@@ -153,7 +153,7 @@ Source: `Domain/ValueTypes/ItemCategory.swift`.
 - Recipe rows show shopping run metrics, including number of shopping runs and last run date.
 - Recipe detail shows the recipe name, ingredient count, shopping run metrics, and a read-only ingredient list.
 - A recipe can have one optional source link. Recipe detail shows it as a Source row with the site's host (for example chefkoch.de); tapping it opens the page in the browser.
-- Recipes can be marked as favorites, with the star in the Recipe Details toolbar or Add to Favorites / Remove from Favorites in a Plan recipe's long-press menu. Favorites show a small star after their name in Plan.
+- Recipes can be marked as favorites, with the star in the Recipe Details toolbar or Add to Favorites / Remove from Favorites in a recipe's long-press menu in Plan or Add Recipes. Favorites show a small star after their name.
 - Recipes can have tags (short labels such as Fast or Pasta). Recipe detail lists them as plain text.
 - Favorites and tags belong to the recipe, so they sync and are shared with everyone in the library. They are not part of recipe files or the catalog export.
 - Recipe detail has an Edit text button in the toolbar and a Delete Recipe button below the ingredients.
@@ -185,7 +185,13 @@ Sources: `Features/Recipes/Views/SQLiteRecipeEditorView.swift`, `Features/Recipe
 - The Plan tab builds the next shopping plan.
 - Plan is the default main tab for new sessions.
 - The navigation subtitle under Plan summarizes the draft (or, with an active run, how many items Add to Shopping adds).
-- Users can select recipes.
+- Plan lists Add Recipes, Selected, Suggested and Basics, in that order. It shows only the selected recipes, not the whole library.
+- Selected holds the selected recipes with their ingredients. Tapping its header collapses or expands it; it starts expanded, the choice is stored per device, and it is left out when no recipe is selected. Selected basics stay in Basics.
+- A recipe switched off in Selected stays there, dimmed, for about 4 seconds; switching it back on in that time keeps its skipped ingredients. Each further switch-off restarts the time. Counts and Add to Shopping update immediately.
+- Add Recipes opens a sheet with all recipes, the number selected, and search. Switches take effect immediately, so the sheet has a close button instead of Done. The info button opens Recipe Details inside the sheet, and a search without results offers New Recipe.
+- A tag row in Add Recipes filters by Favorites and tags (All, Favorites, then tags by number of recipes, hidden tags last). Several can be combined, and recipes must match all of them. A filter button offers the same choices. Both are left out when there are no favorites or tags, and the tag row while searching. Filters are not saved.
+- Tags can be Hidden by Default, by long-pressing the tag, in the filter menu, or from the line that counts the hidden recipes at the end of the list. A recipe with at least one hidden tag is left out of All and Suggested; search, Favorites and any of its tags still show it. The choice is stored per device and library.
+- Tags have an icon. Common English and German tags get one automatically, others a plain tag icon. Another can be chosen from about 40 symbols on the library's Tags screen or by long-pressing the tag in Add Recipes. Chosen icons sync and are shared with everyone in the library; renaming a tag keeps its icon.
 - One search field pinned at the top of Plan searches recipes and basics together. While searching, matches are listed under Recipes and Basics.
 - Plan search finds existing recipes and basics even when unselected entries are hidden.
 - A + button next to Start Shopping opens a menu to create a New Recipe or New Item at any time. It stays reachable above the keyboard while search has focus.
@@ -207,12 +213,10 @@ Sources: `Features/Recipes/Views/SQLiteRecipeEditorView.swift`, `Features/Recipe
 - Plan notes are carried into the active shopping run and restored through shopping history.
 - Basics contributed by selected recipes are labeled so users know they are already included.
 - Users can collapse all expanded plan recipes, basic categories, and amount editors from the Plan menu.
-- Users can hide unselected recipes and basics from the Plan menu while reviewing or editing selected items.
+- Users can hide unselected basics and suggestions from the Plan menu while reviewing or editing selected items.
 - Plan orders recipes, and basics within each category, by Most Used by default: entries picked often and recently in the library's last 100 finished shopping runs come first (each older run counts 0.9 times the next newer one), then the rest by name. Basics count only when picked as a basic, not through a recipe. Sort By in the Plan menu switches to Name; the choice is stored per device. Search results follow the same order.
-- Plan suggests due recipes and basics in a Suggested section above Recipes: an entry picked on at least three different days in finished runs is due once 80% of its median interval in days has passed since its last pick, and drops out again past 3 intervals (out of rotation, e.g. seasonal). Up to 5 recipes come first, then up to 3 basics whose median interval is at least 3 weeks; each group lists the most often picked first. Each row has a reason line ("Usually every 7 days · last 9 days ago"). Switching one on selects it; Not This Time in the long-press menu hides it until the next run finishes (per device). Already selected entries are not suggested. The section is hidden while searching or hiding inactive entries, and Show Suggestions in the Plan menu turns it off (per device). No Apple Intelligence involved.
+- Plan suggests due recipes and basics in a Suggested section between Selected and Basics: an entry picked on at least three different days in finished runs is due once 80% of its median interval in days has passed since its last pick, and drops out again past 3 intervals (out of rotation, e.g. seasonal). Up to 5 recipes come first, then up to 3 basics whose median interval is at least 3 weeks; each group lists the most often picked first. Each row has a reason line ("Usually every 7 days · last 9 days ago"). Switching one on selects it; Not This Time in the long-press menu hides it until the next run finishes (per device). Already selected entries are not suggested. The section is hidden while searching or hiding inactive entries, and Show Suggestions in the Plan menu turns it off (per device). No Apple Intelligence involved.
 - Tapping the Suggested header collapses or expands the section. It starts expanded, the choice is stored per device, and Collapse All collapses it.
-- A filter button next to the … menu filters Plan's recipes by Favorites and tags; its menu stays open so several can be combined, and recipes must match all of them. A Favorites button in the Recipes header does the same in one tap. Each button is hidden when there is nothing to filter by, and while searching.
-- While a filter is on, a pinned row names the active filters and offers Clear Filter, and Basics and Suggested are hidden. Selections, the status line and Add to Shopping still cover the whole plan, and search ignores the filter. Filters are not saved between launches.
 - Users can edit the Plan category order from the Plan menu. Plan switches to an in-place reorder list of all categories; each drag is saved immediately, and Done returns to the plan.
 - Users can clear the current draft.
 - Users can open plan activity from the Plan menu to review who changed recipes, ingredients, basics, amounts, units, notes, clear actions, and history restores.
@@ -223,7 +227,7 @@ Sources: `Features/Recipes/Views/SQLiteRecipeEditorView.swift`, `Features/Recipe
 - After starting or appending to a run, the current Plan selections are cleared.
 - Shared-change metadata can show who last changed a selection or amount, while the synced activity feed keeps field-level plan audit entries.
 
-Sources: `Features/ShoppingList/Views/SQLiteShoppingListView.swift`, `Features/ShoppingList/Views/SQLiteShoppingListDraftStore.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListBasicsSection.swift`, `Features/ShoppingList/Model/PlanRecipeFilter.swift`.
+Sources: `Features/ShoppingList/Views/SQLiteShoppingListView.swift`, `Features/ShoppingList/Views/SQLiteShoppingListDraftStore.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListRecipesSection.swift`, `Features/ShoppingList/Views/Sections/SQLiteShoppingListBasicsSection.swift`, `Features/ShoppingList/Views/AddRecipesView.swift`, `Features/ShoppingList/Views/Components/RecipeFilterControls.swift`, `Features/ShoppingList/Model/RecipeBrowseContent.swift`, `Features/ShoppingList/Model/HiddenRecipeTags.swift`, `Domain/ValueTypes/RecipeTagIcon.swift`.
 
 ### Shopping List Generation
 
